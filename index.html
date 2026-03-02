@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinh Dịch — Premium Taoist Experience</title>
+    <meta name="description" content="Hệ thống tra cứu và học tập Kinh Dịch, Lục Hào, Phong Thủy chuyên sâu.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d4af37">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-canvas">
+        <div class="bg-trigrams" id="bg-trigrams"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <div class="header-logo">
+            <span class="yinyang">☯</span>
+            <div>
+                <div class="logo-title">KINH DỊCH</div>
+                <div class="logo-sub">Bộ Não Dịch Học — Orchesta AI</div>
+            </div>
+        </div>
+        <button class="menu-toggle" id="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="header-nav" id="header-nav">
+            <button class="nav-btn" data-section="home">☰ Tổng Quan</button>
+            <button class="nav-btn" onclick="scrollToSection('divination')">Gieo Quẻ</button>
+            <button class="nav-btn" onclick="scrollToSection('knowledge')">Kiến Thức</button>
+            <button class="nav-btn" onclick="scrollToSection('history')">Lịch Sử</button>
+            <div class="toggle-mode-container">
+                <label class="switch">
+                    <input type="checkbox" id="simple-mode-toggle" onchange="toggleSimpleMode()">
+                    <span class="slider round"></span>
+                </label>
+                <span class="mode-label">Dễ hiểu</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main">
+
+        <!-- ===== HOME / OVERVIEW ===== -->
+        <section class="section active" id="section-home">
+            <div class="hero">
+                <div class="hero-bagua">
+                    <div class="bagua-ring" id="bagua-ring">
+                        <div class="bagua-center">☯</div>
+                    </div>
+                </div>
+                <div class="hero-text">
+                    <h1 class="hero-title">Kinh Dịch<br><span class="gold">Bộ Não Cổ Học</span></h1>
+                    <p class="hero-desc">Kho tri thức từ 1,043 cuốn sách về Lục Hào, Tăng San Bốc Dịch (Dã Hạc), Quỷ Cốc
+                        Tử, và Phong Thủy được chưng cất bởi Orchesta AI.</p>
+                    <div class="hero-stats">
+                        <div class="stat-pill" id="stat-books"></div>
+                        <div class="stat-pill" id="stat-hex"></div>
+                        <div class="stat-pill" id="stat-lines"></div>
+                        <div class="stat-pill" id="stat-ai"></div>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn-primary" data-section="divination">🎲 Gieo Quẻ Ngay</button>
+                        <button class="btn-secondary" data-section="hexagrams">Xem 64 Quẻ →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="domains-grid">
+                <div class="domain-card" data-lesson="basic_intro">
+                    <div class="domain-icon">☰</div>
+                    <div class="domain-name">Kinh Dịch Cơ Bản</div>
+                    <div class="domain-desc">Âm Dương, Bát Quái, 64 Quẻ, Chu Dịch</div>
+                    <div class="domain-level">Sơ Cấp</div>
+                </div>
+                <div class="domain-card advanced-only" data-lesson="luchao_intro">
+                    <div class="domain-icon">爻</div>
+                    <div class="domain-name">Lục Hào Bốc Phệ</div>
+                    <div class="domain-desc">Tăng San Bốc Dịch, Dụng Thần, Nguyên Thần</div>
+                    <div class="domain-level">Trung Cấp</div>
+                </div>
+                <div class="domain-card advanced-only" data-lesson="quycoc_intro">
+                    <div class="domain-icon">卦</div>
+                    <div class="domain-name">Quỷ Cốc Tử Toán Mệnh</div>
+                    <div class="domain-desc">Số mệnh, Thiên định, Cục số</div>
+                    <div class="domain-level">Cao Cấp</div>
+                </div>
+                <div class="domain-card advanced-only" data-lesson="fengshui_adv">
+                    <div class="domain-icon">🧭</div>
+                    <div class="domain-name">Phong Thủy</div>
+                    <div class="domain-desc">Nguyên Không, Phong Thủy Quẻ, Trạch Vận</div>
+                    <div class="domain-level">Cao Cấp</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 64 HEXAGRAMS ===== -->
+        <section class="section" id="section-hexagrams">
+            <div class="section-header">
+                <h2>64 Quẻ Kinh Dịch</h2>
+                <input class="search-box" id="hex-search" placeholder="Tìm quẻ... (tên, số, thuộc tính)">
+            </div>
+            <div class="hex-filter-row">
+                <button class="filter-btn active" data-filter="all">Tất Cả</button>
+                <button class="filter-btn" data-filter="☰">☰ Kiền</button>
+                <button class="filter-btn" data-filter="☷">☷ Khôn</button>
+                <button class="filter-btn" data-filter="☳">☳ Chấn</button>
+                <button class="filter-btn" data-filter="☵">☵ Khảm</button>
+                <button class="filter-btn" data-filter="☶">☶ Cấn</button>
+                <button class="filter-btn" data-filter="☲">☲ Ly</button>
+                <button class="filter-btn" data-filter="☴">☴ Tốn</button>
+                <button class="filter-btn" data-filter="☱">☱ Đoài</button>
+            </div>
+            <div class="hexagrams-grid" id="hexagrams-grid">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ===== HEXAGRAM DETAIL MODAL ===== -->
+        <div class="modal-overlay" id="hex-modal" onclick="closeModal()">
+            <div class="modal-card" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeModal()">✕</button>
+                <div class="modal-grid">
+                    <div class="modal-hex-visual">
+                        <div class="modal-hex-symbol" id="modal-symbol"></div>
+                        <div class="modal-hex-name" id="modal-name"></div>
+                        <div class="modal-hex-pinyin" id="modal-pinyin"></div>
+                    </div>
+                    <div class="modal-hex-details">
+                        <div class="modal-tabs">
+                            <button class="modal-tab-btn active" data-tab="overview">Tổng Quan</button>
+                            <button class="modal-tab-btn advanced-only" data-tab="hao-tu">Hào Từ</button>
+                            <button class="modal-tab-btn advanced-only" data-tab="nap-giap">Nạp Giáp</button>
+                        </div>
+                        <div class="modal-tab-content-container">
+                            <div class="modal-tab-pane active" id="pane-overview">
+                                <div class="modal-trigram-breakdown" id="modal-trigrams">
+                                    <div class="trigram-mini-card">
+                                        <div class="trigram-type">Quẻ Thượng (Nội)</div>
+                                        <div class="trigram-visual" id="modal-upper-tri"></div>
+                                        <div class="trigram-name" id="modal-upper-name"></div>
+                                    </div>
+                                    <div class="trigram-mini-card">
+                                        <div class="trigram-type">Quẻ Hạ (Ngoại)</div>
+                                        <div class="trigram-visual" id="modal-lower-tri"></div>
+                                        <div class="trigram-name" id="modal-lower-name"></div>
+                                    </div>
+                                </div>
+                                <div class="modal-content-body" id="modal-body"></div>
+                                <div class="modal-relationships" id="modal-relations">
+                                    <!-- Complementary, Nuclear, Reversed -->
+                                </div>
+                            </div>
+                            <div class="modal-tab-pane" id="pane-hao-tu">
+                                <div id="modal-hao-tu-list" class="hao-list"></div>
+                            </div>
+                            <div class="modal-tab-pane" id="pane-nap-giap">
+                                <div id="modal-nap-giap-info"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== DIVINATION / THROW ===== -->
+        <section class="section" id="section-divination">
+            <div class="div-mode-toggle">
+                <span>Chế độ:</span>
+                <label class="switch">
+                    <input type="checkbox" id="beginner-mode-toggle" checked>
+                    <span class="slider round"></span>
+                </label>
+                <span id="mode-label">Sơ Cấp</span>
+            </div>
+            <div class="section-header">
+                <h2>🎲 Gieo Quẻ Lục Hào <span class="info-icon" data-type="divination">?</span>
+                </h2>
+                <p class="section-sub">Tập trung vào câu hỏi của anh, sau đó gieo 6 hào bằng đồng xu hoặc nhập thủ công
+                </p>
+            </div>
+
+            <div class="method-selector">
+                <button class="method-btn active" id="method-luchao" onclick="switchDivinationMethod('luchao')">Lục Hào
+                    (Đồng Xu)</button>
+                <button class="method-btn" id="method-maihua" onclick="switchDivinationMethod('maihua')">Mai Hoa Dịch
+                    Số</button>
+            </div>
+
+            <!-- Question Input -->
+            <div class="div-question-card">
+                <label class="div-label">Câu hỏi tham vấn (Sự Việc)</label>
+                <input class="div-question" id="div-question" placeholder="Ví dụ: Hỏi về công danh quý năm 2025..." />
+                <div class="date-row">
+                    <div>
+                        <label class="div-label">Ngày gieo quẻ (Dương Lịch)</label>
+                        <input type="date" class="div-input" id="div-date" title="Chọn ngày gieo quẻ (Dương Lịch)" />
+                    </div>
+                    <div>
+                        <label class="div-label">Giờ gieo (Tùy chọn)</label>
+                        <input type="time" class="div-input" id="div-time"
+                            title="Chọn giờ gieo (Tùy chọn, Hệ thống AI sẽ tự quy đổi canh giờ)" />
+                    </div>
+                </div>
+
+                <!-- Topic Selector -->
+                <div class="topic-selector-container">
+                    <label class="div-label">Chọn chủ đề cần hỏi</label>
+                    <div class="topic-grid" id="topic-grid">
+                        <!-- Rendered by JS -->
+                    </div>
+                    <div class="selected-topic-info" id="selected-topic-info" style="display:none">
+                        <span class="topic-dungthan-tag">Dụng Thần: <b id="topic-dungthan-label">...</b></span>
+                        <p class="topic-desc" id="topic-desc-label">...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Divination Panels -->
+            <div id="panel-luchao" class="divination-panel active">
+                <!-- Guided Divination Container -->
+                <div class="div-container">
+                    <!-- Left/Main: Toss & Lines -->
+                    <div class="div-main">
+                        <div class="coin-toss-area">
+                            <div class="coin-toss-instruction">Tập trung suy nghĩ và click để gieo hào tiếp theo</div>
+                            <div class="coins-container" id="coins-container" onclick="tossCoins()">
+                                <div class="coin" id="coin-1"><span></span></div>
+                                <div class="coin" id="coin-2"><span></span></div>
+                                <div class="coin" id="coin-3"><span></span></div>
+                            </div>
+                            <div class="div-actions">
+                                <button class="btn-primary" id="btn-toss">🪙 Gieo Hào <span
+                                        id="current-hao-num">1</span></button>
+                                <button class="btn-secondary" id="btn-quick-random">🎲 Gieo Nhanh</button>
+                                <button class="btn-secondary" id="btn-reset-throw">🔄 Làm lại</button>
+                            </div>
+                        </div>
+
+                        <div class="lines-visual-stack" id="lines-visual-stack">
+                            <!-- This replaces lines-grid, showing a proper vertical stack -->
+                            <div class="stack-header">Tiến trình gieo quẻ (Hào 6 → Hào 1)</div>
+                            <div class="lines-stack-container" id="lines-stack-container">
+                                <!-- JS renders 6 slots here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right/Side: Results Preview -->
+                    <div class="div-results-preview" id="div-results-preview" style="display:none">
+                        <div class="hex-pair-preview">
+                            <div class="hex-preview-item">
+                                <div class="hex-visual" id="primary-visual-preview"></div>
+                                <div class="hex-name" id="primary-name-preview"></div>
+                            </div>
+                            <div class="hex-preview-arrow">→</div>
+                            <div class="hex-preview-item">
+                                <div class="hex-visual" id="change-visual-preview"></div>
+                                <div class="hex-name" id="change-name-preview"></div>
+                            </div>
+                        </div>
+                        <div class="div-preview-actions">
+                            <button class="btn-primary btn-large w-full" id="btn-interpret">🧿 Luận Giải Chi
+                                Tiết</button>
+                            <button class="btn-secondary w-full" style="margin-top: 0.5rem;" id="btn-share">📤 Chia Sẻ
+                                Kết
+                                Quả</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="panel-maihua" class="divination-panel">
+                <div class="maihua-input-card">
+                    <h3>Nhập thông tin Quẻ Mai Hoa</h3>
+                    <p class="maihua-help">Phương pháp này dựa trên số của Năm, Tháng, Ngày và Giờ để lập quẻ.</p>
+
+                    <div class="maihua-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Số Năm (VD: Giáp=1, Ất=2...)</label>
+                                <input type="number" id="mai-year" class="div-input" value="1" min="1" max="10">
+                            </div>
+                            <div class="form-group">
+                                <label>Tháng Lịch (Âm/Số)</label>
+                                <input type="number" id="mai-month" class="div-input" value="1" min="1" max="12">
+                            </div>
+                            <div class="form-group">
+                                <label>Ngày Lịch (Âm/Số)</label>
+                                <input type="number" id="mai-day" class="div-input" value="1" min="1" max="31">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Giờ (12 Địa Chi)</label>
+                                <select id="mai-hour" class="div-input">
+                                    <option value="1">Tý (23h-1h)</option>
+                                    <option value="2">Sửu (1h-3h)</option>
+                                    <option value="3">Dần (3h-5h)</option>
+                                    <option value="4">Mão (5h-7h)</option>
+                                    <option value="5">Thìn (7h-9h)</option>
+                                    <option value="6">Tỵ (9h-11h)</option>
+                                    <option value="7">Ngọ (11h-13h)</option>
+                                    <option value="8">Mùi (13h-15h)</option>
+                                    <option value="9">Thân (15h-17h)</option>
+                                    <option value="10">Dậu (17h-19h)</option>
+                                    <option value="11">Tuất (19h-21h)</option>
+                                    <option value="12">Hợi (21h-23h)</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="display:flex; align-items:flex-end;">
+                                <button class="btn-primary" onclick="divineMaiHua()">🔮 Khởi Quẻ Mai Hoa</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reading History -->
+            <div class="history-section"
+                style="margin-top: 3rem; border-top: 1px solid var(--glass-border); padding-top: 2rem;">
+                <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2 class="section-title">Lịch Sử Gieo Quẻ</h2>
+                    <button class="btn-secondary btn-sm" id="btn-clear-history">Xóa Lịch Sử</button>
+                </div>
+                <div id="reading-history-list" class="history-list">
+                    <p class="empty-msg" style="text-align: center; opacity: 0.5; padding: 2rem;">Chưa có dữ liệu lịch
+                        sử.</p>
+                </div>
+            </div>
+
+            <!-- Hexagram Display -->
+            <div class="hex-result-area" id="hex-result-area" style="display:none">
+                <div class="hex-pair">
+                    <div class="hex-display" id="primary-hex-display">
+                        <div class="hex-display-symbol" id="primary-symbol"></div>
+                        <div class="hex-display-name" id="primary-name">Quẻ Chủ</div>
+                    </div>
+                    <div class="hex-arrow">→</div>
+                    <div class="hex-display" id="change-hex-display">
+                        <div class="hex-display-symbol" id="change-symbol"></div>
+                        <div class="hex-display-name" id="change-name">Quẻ Biến</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-primary btn-large" onclick="interpretHexagram()">🧿 Luận Giải Quẻ</button>
+
+            <!-- Interpretation area -->
+            <div class="interpretation-card" id="interpretation-area" style="display:none">
+                <div class="interp-header">📜 Luận Giải</div>
+                <div class="interp-body" id="interp-body">
+                    <div class="loading-dots"><span></span><span></span><span></span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== LEARNING PATHS ===== -->
+        <section class="section" id="section-learn">
+            <div class="learn-layout">
+                <!-- Sidebar -->
+                <aside class="learn-sidebar">
+                    <div class="sidebar-title">Lộ Trình Học</div>
+                    <div class="learn-path">
+                        <div class="path-group">
+                            <div class="path-group-title">🌱 Sơ Cấp</div>
+                            <div class="path-item active" data-lesson="basic_intro">1. Nhập môn Âm Dương</div>
+                            <div class="path-item" data-lesson="trigrams">2. Bát Quái & Tính chất</div>
+                            <div class="path-item" data-lesson="hex64">3. Hình thành 64 Quẻ</div>
+                            <div class="path-item" data-lesson="reading">4. Cách đọc một Quẻ</div>
+                        </div>
+                        <div class="path-group">
+                            <div class="path-group-title">🔥 Trung Cấp</div>
+                            <div class="path-item" data-lesson="luchao_intro">5. Lục Hào là gì?</div>
+                            <div class="path-item" data-lesson="dungphan">6. Dụng Thần & Phân Loại</div>
+                            <div class="path-item" data-lesson="nhat_nguyet">7. Nhật Nguyệt Vượng Suy</div>
+                            <div class="path-item" data-lesson="dongho">8. Hào Động & Hóa</div>
+                        </div>
+                        <div class="path-group">
+                            <div class="path-group-title">⚡ Cao Cấp</div>
+                            <div class="path-item" data-lesson="tangsanboc">9. Tăng San Bốc Dịch</div>
+                            <div class="path-item" data-lesson="quycoc_intro">10. Quỷ Cốc Tử Nhập Môn</div>
+                            <div class="path-item" data-lesson="fengshui_adv">11. Phong Thủy Lục Hào</div>
+                            <div class="path-item" data-lesson="practice">12. Thực Hành Luận Quẻ</div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Lesson Content -->
+                <div class="lesson-content" id="lesson-content">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== AI CHAT ===== -->
+        <section class="section" id="section-chat">
+            <div class="section-header">
+                <h2>🤖 Hỏi IChingAgent</h2>
+                <p class="section-sub">Tra cứu trực tiếp từ kho 1,043 cuốn sách Dịch Học với AI</p>
+            </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="chat-msg agent">
+                        <span class="chat-icon">☯</span>
+                        <div class="chat-bubble">Kính chào! Em là IChingAgent, chuyên gia tham vấn Kinh Dịch và Lục Hào.
+                            Anh muốn hỏi về quẻ nào, hay muốn học lý thuyết từ Tăng San Bốc Dịch, Quỷ Cốc Tử... Em sẵn
+                            sàng giải đáp!</div>
+                    </div>
+                </div>
+                <div class="chat-quick-btns">
+                    <button class="quick-btn" onclick="sendQuick('Giải thích Dụng Thần trong Lục Hào là gì?')">Dụng Thần
+                        là gì?</button>
+                    <button class="quick-btn"
+                        onclick="sendQuick('Cách xem quẻ hỏi về tài lộc theo Tăng San Bốc Dịch')">Tài lộc luận</button>
+                    <button class="quick-btn" onclick="sendQuick('Quỷ Cốc Tử toán mệnh dùng phương pháp gì?')">Quỷ Cốc
+                        Tử</button>
+                    <button class="quick-btn"
+                        onclick="sendQuick('Phong thủy và Quẻ Lục Hào liên quan như thế nào?')">Phong Thủy</button>
+                </div>
+                <div class="chat-input-bar">
+                    <input type="text" id="chat-input" class="chat-input"
+                        placeholder="Hỏi về quẻ dịch, lục hào, phong thủy..." />
+                    <button class="chat-send" id="chat-send" onclick="sendChatMessage()">→</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Onboarding Modal -->
+    <div class="modal-overlay" id="onboarding-modal">
+        <div class="modal-card onboarding-card">
+            <div class="onboarding-steps">
+                <div class="onboarding-step active" data-step="1">
+                    <div class="onboarding-icon">☯</div>
+                    <h2>Chào mừng anh đến với Kinh Dịch Brain</h2>
+                    <p>Hệ thống tri thức Dịch Học chuyên sâu được chưng cất từ 1,043 cuốn sách cổ học.</p>
+                    <button class="btn-primary" onclick="nextOnboardingStep(2)">Tiếp theo →</button>
+                </div>
+                <div class="onboarding-step" data-step="2">
+                    <div class="onboarding-icon">📚</div>
+                    <h2>Học Tập & Trải Nghiệm</h2>
+                    <p>Anh có thể bắt đầu lộ trình học từ Sơ cấp đến Cao cấp, hoặc gieo quẻ tham vấn sự việc ngay lập
+                        tức.</p>
+                    <button class="btn-primary onboarding-next" data-next="3">Tiếp theo →</button>
+                </div>
+                <div class="onboarding-step" data-step="3">
+                    <div class="onboarding-icon">🚀</div>
+                    <h2>Sẵn sàng bắt đầu?</h2>
+                    <p>Chúng em đã kích hoạt <b>Chế độ Sơ Cấp</b> để anh dễ dàng tiếp cận.</p>
+                    <button class="btn-primary onboarding-close">Bắt đầu ngay!</button>
+                </div>
+            </div>
+            <div class="onboarding-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Micro Explanation Tooltip (Dynamic) -->
+    <div class="micro-tooltip" id="micro-tooltip">
+        <div class="micro-tooltip-content">
+            <span class="micro-close" onclick="closeMicroExplanation()">×</span>
+            <div id="micro-text"></div>
+        </div>
+    </div>
+    </main>
+
+    <footer class="footer">
+        ☯ Kinh Dịch Brain — Orchesta AI · Tri thức từ 1,043 bộ sách Dịch Học
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="canchi.js"></script>
+    <script src="maihua.js"></script>
+    <script src="interpreter.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

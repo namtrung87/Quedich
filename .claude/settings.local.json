@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find \"E:/Drive/Antigravitiy/Orchesta assistant/kinh_dich_app\" -type f -exec basename {} ;)"
+    ]
+  }
+}
